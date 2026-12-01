@@ -1,0 +1,29 @@
+{% comment %}
+  product-card — expects `product`. Renders a real product link, badges,
+  price and a working quick-add button (AJAX, handled by theme.js).
+  Placeholder image: 800x800 placehold.co, replaced by real photos later.
+{% endcomment %}
+<article class="product-card">
+  <a class="product-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 800 | image_tag: alt: product.featured_image.alt | default: product.title, loading: 'lazy', widths: '400, 600, 800' }}
+    {% else %}
+      <img src="https://placehold.co/800x800/F6D9C4/2B2B2B?text={{ product.title | url_encode }}" alt="{{ product.title | escape }}" loading="lazy" width="800" height="800">
+    {% endif %}
+    <span class="product-card__badges">
+      {% if product.tags contains 'bestseller' %}<span class="badge">Bestseller</span>{% endif %}
+      {% if product.tags contains 'handmade' %}<span class="badge badge--sage">Handmade</span>{% endif %}
+      {% if product.compare_at_price > product.price %}<span class="badge badge--sale">Sale</span>{% endif %}
+    </span>
+  </a>
+  {% if product.available and product.selected_or_first_available_variant %}
+    <button type="button" class="button button--primary product-card__quick-add" data-quick-add="{{ product.selected_or_first_available_variant.id }}">Quick add</button>
+  {% endif %}
+  <div class="product-card__info">
+    {% if product.vendor != blank and product.vendor != shop.name %}
+      <span class="product-card__vendor">{{ product.vendor }}</span>
+    {% endif %}
+    <h3 class="product-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <div class="product-card__price">{% render 'price', product: product %}</div>
+  </div>
+</article>

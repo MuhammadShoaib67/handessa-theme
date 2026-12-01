@@ -1,0 +1,24 @@
+{% comment %} Rich text — heading + text + optional real button. {% endcomment %}
+<section class="section">
+  <div class="page-width">
+    <div class="rich-text">
+      {% if section.settings.heading != blank %}<h2 class="section__title">{{ section.settings.heading }}</h2>{% endif %}
+      {% if section.settings.text != blank %}<div>{{ section.settings.text }}</div>{% endif %}
+      {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+        <div style="margin-top:24px;"><a href="{{ section.settings.button_link }}" class="button button--primary">{{ section.settings.button_label }}</a></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Rich text",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Handmade, slowly" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every Handessa piece is crocheted by hand in small batches, using natural fibres and dyes. No two pieces are ever exactly alike.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Rich text" }]
+}
+{% endschema %}

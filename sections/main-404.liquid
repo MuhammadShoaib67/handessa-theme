@@ -1,0 +1,17 @@
+{% comment %} 404 — real links home / shop / search. {% endcomment %}
+<section class="not-found page-width">
+  <p class="eyebrow">404</p>
+  <h1>{{ 'templates.404.title' | t }}</h1>
+  <p>{{ 'templates.404.subtext' | t }}</p>
+  <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:24px;">
+    <a href="{{ routes.root_url }}" class="button button--primary">{{ 'templates.404.button' | t }}</a>
+    <a href="{{ routes.all_products_collection_url }}" class="button button--secondary">Shop all products</a>
+    <a href="{{ routes.search_url }}" class="button button--secondary">Search</a>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "404",
+  "settings": []
+}
+{% endschema %}

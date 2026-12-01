@@ -1,0 +1,26 @@
+{% comment %} Standard page — renders the page title + content. Image slot (about page): 1200x900. {% endcomment %}
+<section class="page-content page-width">
+  <h1 class="section__title">{{ page.title }}</h1>
+  {% if page.metafields.custom.page_image != blank %}
+    <div style="border-radius:16px; overflow:hidden; margin:24px 0;">
+      {{ page.metafields.custom.page_image | image_url: width: 1200 | image_tag: alt: page.title, loading: 'lazy' }}
+    </div>
+  {% elsif template.suffix == 'about' %}
+    <div style="border-radius:16px; overflow:hidden; margin:24px 0;">
+      <img src="https://placehold.co/1200x900/A8B5A0/2B2B2B?text=About+Handessa+-+Our+Story" alt="About Handessa" loading="lazy" width="1200" height="900">
+    </div>
+  {% endif %}
+  <div>{{ page.content }}</div>
+  {% if template.suffix == 'about' %}
+    <div style="text-align:center; margin-top:32px;">
+      <a href="{{ routes.all_products_collection_url }}" class="button button--primary">Shop handmade</a>
+      <a href="/pages/contact" class="button button--secondary">Contact us</a>
+    </div>
+  {% endif %}
+</section>
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,110 @@
+{% comment %}
+  Product page — gallery thumbnails switch main image; variant pills change
+  price + featured image; quantity stepper; AJAX add-to-cart opens the drawer;
+  Buy it now goes to checkout; wishlist heart persists in localStorage.
+  Product image slot: 1200x1200 (square). Related products link to real products.
+{% endcomment %}
+{% assign current_variant = product.selected_or_first_available_variant %}
+<section class="page-width product" data-product-section>
+  <div class="product__gallery">
+    <div class="product__gallery-main">
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 1200 | image_tag: alt: product.featured_image.alt | default: product.title, loading: 'eager', widths: '600, 900, 1200', data-gallery-main-img: true }}
+      {% else %}
+        <img src="https://placehold.co/1200x1200/F6D9C4/2B2B2B?text={{ product.title | url_encode }}" alt="{{ product.title | escape }}" width="1200" height="1200" loading="eager" data-gallery-main-img>
+      {% endif %}
+    </div>
+    {% if product.images.size > 1 %}
+      <ul class="product__thumbs">
+        {% for image in product.images %}
+          <li>
+            <button type="button" class="product__thumb {% if forloop.first %}is-active{% endif %}" data-gallery-thumb data-full-src="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | escape }}" aria-label="View image {{ forloop.index }}">
+              {{ image | image_url: width: 152 | image_tag: alt: image.alt | default: product.title, loading: 'lazy' }}
+            </button>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+
+  <div class="product__info">
+    {% if product.vendor != blank %}<p class="product-card__vendor">{{ product.vendor }}</p>{% endif %}
+    <h1 class="product__title">{{ product.title }}</h1>
+    <p class="product__price">
+      <span data-product-price>{{ current_variant.price | money }}</span>
+      <span class="price--compare" data-product-compare-price {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</span>
+    </p>
+    {% if product.description != blank %}
+      <div class="product__description">{{ product.description }}</div>
+    {% endif %}
+
+    <script type="application/json" data-variant-json>{{ product.variants | json }}</script>
+
+    {% form 'product', product, class: 'product-form', data-product-form: true %}
+      <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id-input>
+      {% unless product.has_only_default_variant %}
+        {% for option in product.options_with_values %}
+          <div class="variant-option">
+            <span class="variant-option__label">{{ option.name }}</span>
+            <div class="variant-pills" role="group" aria-label="{{ option.name }}">
+              {% for value in option.values %}
+                <button type="button" class="variant-pill {% if option.selected_value == value %}is-selected{% endif %}" data-variant-pill data-option-index="{{ forloop.parentloop.index }}" data-value="{{ value | escape }}">{{ value }}</button>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      {% endunless %}
+      <div class="product__actions">
+        <span class="qty-stepper">
+          <button type="button" data-qty-btn="-1" aria-label="Decrease quantity">&minus;</button>
+          <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'sections.product.quantity' | t }}" data-qty-input>
+          <button type="button" data-qty-btn="1" aria-label="Increase quantity">+</button>
+        </span>
+        <button type="submit" class="button button--primary" data-add-to-cart-submit {% unless current_variant.available %}disabled{% endunless %}>
+          {% if current_variant.available %}{{ 'sections.product.add_to_cart' | t }}{% else %}{{ 'sections.product.sold_out' | t }}{% endif %}
+        </button>
+        <button type="button" class="button button--secondary" data-buy-now {% unless current_variant.available %}disabled{% endunless %}>{{ 'sections.product.buy_it_now' | t }}</button>
+        <button type="button" class="wishlist-btn" data-wishlist-toggle="{{ product.handle }}" aria-pressed="false" aria-label="{{ 'sections.product.wishlist_add' | t }}" title="{{ 'sections.product.wishlist_add' | t }}">&hearts;</button>
+      </div>
+    {% endform %}
+
+    <div class="product__meta">
+      <p>Type: <a href="{{ routes.all_products_collection_url }}">{{ product.type | default: 'Handmade' }}</a></p>
+      {% if product.tags.size > 0 %}
+        <p>Tags:
+          {% for tag in product.tags %}
+            <a href="{{ routes.all_products_collection_url }}/{{ tag | handleize }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}
+          {% endfor %}
+        </p>
+      {% endif %}
+      <p>Free shipping on orders over $75 &middot; Handmade to order &middot; <a href="/pages/contact">Ask about this piece</a></p>
+    </div>
+  </div>
+</section>
+
+{% comment %} Related products — real products from the same collection, real links. {% endcomment %}
+{% assign related_collection = product.collections.first %}
+{% if related_collection and related_collection.products.size > 1 %}
+  <section class="section" style="padding-top:0;">
+    <div class="page-width">
+      <div class="section__header">
+        <h2 class="section__title">{{ 'sections.product.related_products' | t }}</h2>
+      </div>
+      <ul class="product-grid">
+        {% assign shown = 0 %}
+        {% for related in related_collection.products %}
+          {% if related.id != product.id and shown < 4 %}
+            <li>{% render 'product-card', product: related %}</li>
+            {% assign shown = shown | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name": "Product",
+  "settings": []
+}
+{% endschema %}

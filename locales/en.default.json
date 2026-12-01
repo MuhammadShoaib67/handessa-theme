@@ -1,0 +1,134 @@
+{
+  "accessibility": {
+    "close": "Close",
+    "link_messages": {
+      "new_window": "Opens in a new window."
+    },
+    "skip_to_text": "Skip to content"
+  },
+  "customer": {
+    "account": {
+      "log_out": "Log out",
+      "no_orders": "You haven't placed any orders yet.",
+      "order_history": "Order history",
+      "title": "My account"
+    },
+    "login": {
+      "create_account": "Create account",
+      "email": "Email",
+      "forgot_password": "Forgot your password?",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "title": "Log in"
+    },
+    "register": {
+      "email": "Email",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "password": "Password",
+      "submit": "Create",
+      "title": "Create account"
+    }
+  },
+  "general": {
+    "back_to_top": "Back to top",
+    "continue_shopping": "Continue shopping",
+    "newsletter_form": {
+      "email_placeholder": "Your email address",
+      "error": "Please enter a valid email address.",
+      "submit": "Subscribe",
+      "success": "Thank you for subscribing! Welcome to the Handessa family."
+    },
+    "pagination": {
+      "page": "Page %{number}"
+    },
+    "password_page": {
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Enter store password",
+      "login_form_submit": "Enter",
+      "opening_soon": "Opening soon"
+    },
+    "search": {
+      "no_results": "No results found for \"%{terms}\". Try a different search.",
+      "placeholder": "Search crochet, wall hangings, home decor...",
+      "popular": "Popular",
+      "results_with_count": "%{count} results for \"%{terms}\"",
+      "search": "Search"
+    }
+  },
+  "sections": {
+    "cart": {
+      "checkout": "Checkout",
+      "empty": "Your cart is empty.",
+      "free_shipping_reached": "You have unlocked free shipping!",
+      "free_shipping_remaining": "You are %{amount} away from free shipping",
+      "quantity": "Quantity",
+      "remove": "Remove",
+      "subtotal": "Subtotal",
+      "taxes_and_shipping_at_checkout": "Taxes and shipping calculated at checkout.",
+      "title": "Your cart",
+      "view_cart": "View cart"
+    },
+    "collection": {
+      "clear_filters": "Clear filters",
+      "filter_by_tag": "Filter by tag",
+      "no_products": "No products found in this collection.",
+      "products_count": "%{count} products",
+      "sort_by": "Sort by"
+    },
+    "featured_collection": {
+      "view_all": "View all"
+    },
+    "header": {
+      "account": "Account",
+      "cart": "Cart",
+      "log_in": "Log in",
+      "log_out": "Log out",
+      "menu": "Menu"
+    },
+    "newsletter": {
+      "text": "Get 10% off your first order, plus new drops, maker stories and crochet care tips.",
+      "title": "Join the Handessa family"
+    },
+    "product": {
+      "add_to_cart": "Add to cart",
+      "added_to_cart": "Added to cart",
+      "buy_it_now": "Buy it now",
+      "choose_option": "Choose a %{option}",
+      "quantity": "Quantity",
+      "related_products": "You may also like",
+      "sold_out": "Sold out",
+      "wishlist_add": "Add to wishlist",
+      "wishlist_remove": "Remove from wishlist"
+    },
+    "testimonials": {
+      "title": "Loved by our customers"
+    }
+  },
+  "shopify": {
+    "checkout": {
+      "general": {
+        "page_title": "Checkout"
+      }
+    }
+  },
+  "templates": {
+    "404": {
+      "button": "Continue shopping",
+      "subtext": "The page you were looking for doesn't exist or has moved.",
+      "title": "Page not found"
+    },
+    "cart": {
+      "checkout": "Checkout",
+      "continue_shopping": "Continue shopping",
+      "empty": "Your cart is empty.",
+      "remove": "Remove",
+      "subtotal": "Subtotal",
+      "title": "Your cart"
+    },
+    "search": {
+      "no_results": "No results found.",
+      "title": "Search results"
+    }
+  }
+}

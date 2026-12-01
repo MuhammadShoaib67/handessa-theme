@@ -1,0 +1,58 @@
+{% comment %} Cart page — full cart with working quantity inputs, remove links and checkout. {% endcomment %}
+<section class="section">
+  <div class="page-width">
+    <h1 class="section__title" style="text-align:center;">{{ 'templates.cart.title' | t }}</h1>
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <table class="cart-table">
+          <thead>
+            <tr><th>Product</th><th>Quantity</th><th>Total</th><th></th></tr>
+          </thead>
+          <tbody>
+            {% for item in cart.items %}
+              <tr>
+                <td>
+                  <div class="cart-item">
+                    <a href="{{ item.url }}">
+                      {% if item.image %}
+                        {{ item.image | image_url: width: 144 | image_tag: alt: item.title, loading: 'lazy' }}
+                      {% else %}
+                        <img src="https://placehold.co/144x144/F6D9C4/2B2B2B?text=Handessa" alt="{{ item.title | escape }}" width="144" height="144" loading="lazy">
+                      {% endif %}
+                    </a>
+                    <div>
+                      <a class="cart-item__title" href="{{ item.url }}">{{ item.product.title }}</a>
+                      {% unless item.variant.title == 'Default Title' %}<div>{{ item.variant.title }}</div>{% endunless %}
+                      <div>{{ item.final_price | money }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity for {{ item.title | escape }}" style="width:70px; padding:8px; border:1px solid var(--color-border); border-radius:8px;">
+                </td>
+                <td>{{ item.final_line_price | money }}</td>
+                <td><a href="{{ item.url_to_remove }}">{{ 'templates.cart.remove' | t }}</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="cart-summary">
+          <div class="cart-summary__row"><span>{{ 'templates.cart.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></div>
+          <p style="font-size:.9rem; color:var(--color-muted);">Taxes and shipping calculated at checkout.</p>
+          <button type="submit" name="update" class="button button--secondary button--full" style="margin-bottom:10px;">Update cart</button>
+          <button type="submit" name="checkout" class="button button--primary button--full">{{ 'templates.cart.checkout' | t }}</button>
+          <p style="text-align:center; margin-top:12px;"><a href="{{ routes.all_products_collection_url }}">{{ 'templates.cart.continue_shopping' | t }}</a></p>
+        </div>
+      </form>
+    {% else %}
+      <p style="text-align:center;">{{ 'templates.cart.empty' | t }}</p>
+      <div style="text-align:center; margin-top:20px;"><a href="{{ routes.all_products_collection_url }}" class="button button--primary">{{ 'templates.cart.continue_shopping' | t }}</a></div>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,26 @@
+{% comment %} Customer login — Shopify customer form, real routes. {% endcomment %}
+<section class="customer-form page-width">
+  <h1>{{ 'customer.login.title' | t }}</h1>
+  {% form 'customer_login' %}
+    {{ form.errors | default_errors }}
+    <div class="field">
+      <label for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+      <input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+    </div>
+    <div class="field">
+      <label for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+      <input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="button button--primary button--full">{{ 'customer.login.sign_in' | t }}</button>
+    <div class="customer-form__links">
+      <a href="{{ routes.account_recover_url }}">{{ 'customer.login.forgot_password' | t }}</a>
+      <br><a href="{{ routes.account_register_url }}">{{ 'customer.login.create_account' | t }}</a>
+    </div>
+  {% endform %}
+</section>
+{% schema %}
+{
+  "name": "Login",
+  "settings": []
+}
+{% endschema %}

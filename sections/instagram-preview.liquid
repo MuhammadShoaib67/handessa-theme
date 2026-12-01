@@ -1,0 +1,78 @@
+{% comment %} Instagram preview — 6 tiles, each linking to the real Instagram profile. Tile slot: 600x600. All 6 tiles use bundled real photos (assets/instagram-1.jpg … instagram-6.jpg). {% endcomment %}
+<section class="section">
+  <div class="page-width">
+    <div class="section__header">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="section__title">{{ section.settings.heading }}</h2>
+      <p class="section__subtitle">Follow <a href="{{ section.settings.profile_url }}">@handessa</a> for new drops, behind-the-scenes and maker stories.</p>
+    </div>
+    <div class="instagram-grid">
+      {% for block in section.blocks limit: 6 %}
+        <a href="{{ section.settings.profile_url }}" target="_blank" rel="noopener" aria-label="Handessa on Instagram — photo {{ forloop.index }}" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 600 | image_tag: alt: 'Handessa on Instagram', loading: 'lazy', widths: '300, 600' }}
+          {% else %}
+            {% case forloop.index %}
+              {% when 1 %}<img src="{{ 'instagram-1.jpg' | asset_url }}" alt="Handessa on Instagram — photo 1" loading="lazy" width="600" height="600">
+              {% when 2 %}<img src="{{ 'instagram-2.jpg' | asset_url }}" alt="Handessa on Instagram — photo 2" loading="lazy" width="600" height="600">
+              {% when 3 %}<img src="{{ 'instagram-3.jpg' | asset_url }}" alt="Handessa on Instagram — photo 3" loading="lazy" width="600" height="600">
+              {% when 4 %}<img src="{{ 'instagram-4.jpg' | asset_url }}" alt="Handessa on Instagram — photo 4" loading="lazy" width="600" height="600">
+              {% when 5 %}<img src="{{ 'instagram-5.jpg' | asset_url }}" alt="Handessa on Instagram — photo 5" loading="lazy" width="600" height="600">
+              {% when 6 %}<img src="{{ 'instagram-6.jpg' | asset_url }}" alt="Handessa on Instagram — photo 6" loading="lazy" width="600" height="600">
+              {% else %}<img src="https://placehold.co/600x600/F6D9C4/2B2B2B?text=Instagram+{{ forloop.index }}" alt="Handessa on Instagram — photo {{ forloop.index }}" loading="lazy" width="600" height="600">
+            {% endcase %}
+          {% endif %}
+        </a>
+      {% endfor %}
+      {% assign shown = section.blocks.size %}
+      {% if shown < 6 %}
+        {% for i in (1..6) %}
+          {% if forloop.index > shown %}
+            <a href="{{ section.settings.profile_url }}" target="_blank" rel="noopener" aria-label="Handessa on Instagram — photo {{ forloop.index }}">
+              {% case forloop.index %}
+                {% when 1 %}<img src="{{ 'instagram-1.jpg' | asset_url }}" alt="Handessa on Instagram — photo 1" loading="lazy" width="600" height="600">
+                {% when 2 %}<img src="{{ 'instagram-2.jpg' | asset_url }}" alt="Handessa on Instagram — photo 2" loading="lazy" width="600" height="600">
+                {% when 3 %}<img src="{{ 'instagram-3.jpg' | asset_url }}" alt="Handessa on Instagram — photo 3" loading="lazy" width="600" height="600">
+                {% when 4 %}<img src="{{ 'instagram-4.jpg' | asset_url }}" alt="Handessa on Instagram — photo 4" loading="lazy" width="600" height="600">
+                {% when 5 %}<img src="{{ 'instagram-5.jpg' | asset_url }}" alt="Handessa on Instagram — photo 5" loading="lazy" width="600" height="600">
+                {% when 6 %}<img src="{{ 'instagram-6.jpg' | asset_url }}" alt="Handessa on Instagram — photo 6" loading="lazy" width="600" height="600">
+                {% else %}<img src="https://placehold.co/600x600/F4C7C3/2B2B2B?text=Instagram+{{ forloop.index }}" alt="Handessa on Instagram — photo {{ forloop.index }}" loading="lazy" width="600" height="600">
+              {% endcase %}
+            </a>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+    <div style="text-align:center; margin-top:28px;">
+      <a href="{{ section.settings.profile_url }}" class="button button--secondary" target="_blank" rel="noopener">Follow @handessa</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Instagram preview",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "@handessa" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Follow along on Instagram" },
+    { "type": "url", "id": "profile_url", "label": "Instagram profile URL", "default": "https://instagram.com/handessa" }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Recommended: 600 x 600 px (square)." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instagram preview",
+      "blocks": [
+        { "type": "photo" }, { "type": "photo" }, { "type": "photo" },
+        { "type": "photo" }, { "type": "photo" }, { "type": "photo" }
+      ]
+    }
+  ]
+}
+{% endschema %}

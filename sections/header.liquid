@@ -1,0 +1,92 @@
+{% comment %}
+  Header — sticky (CSS). Nav from the "Main menu" linklist with fallback links.
+  Hamburger opens the mobile menu; search icon opens the search overlay;
+  cart icon opens the AJAX cart drawer (all wired in theme.js).
+{% endcomment %}
+<header class="header">
+  <div class="page-width header__inner">
+    <button type="button" class="header__icon header__menu-toggle" data-menu-toggle aria-label="{{ 'sections.header.menu' | t }}" aria-expanded="false" aria-controls="MobileMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a href="{{ routes.root_url }}" class="header__logo">
+      {% if settings.logo != blank %}
+        {{ settings.logo | image_url: width: 320 | image_tag: alt: shop.name, widths: '160, 240, 320', loading: 'eager' }}
+      {% else %}
+        Handessa
+      {% endif %}
+    </a>
+    <nav class="header__nav" aria-label="Main">
+      <ul class="header__nav-list">
+        {% assign nav_menu = section.settings.menu %}
+        {% assign nav_links = linklists[nav_menu].links %}
+        {% if nav_links.size > 0 %}
+          {% for link in nav_links %}
+            <li><a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a></li>
+          {% endfor %}
+        {% else %}
+          <li><a href="{{ routes.root_url }}">Home</a></li>
+          <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+          <li><a href="/collections/wall-hangings">Wall hangings</a></li>
+          <li><a href="/collections/home-decor">Home decor</a></li>
+          <li><a href="/pages/about">Our story</a></li>
+          <li><a href="/pages/contact">Contact</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+    <div class="header__icons">
+      {% if section.settings.show_search %}
+      <button type="button" class="header__icon" data-search-open aria-label="{{ 'general.search.search' | t }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      {% endif %}
+      {% if shop.customer_accounts_enabled %}
+        <a href="{{ routes.account_url }}" class="header__icon" aria-label="{{ 'sections.header.account' | t }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+        </a>
+      {% endif %}
+      <button type="button" class="header__icon" data-cart-open aria-label="{{ 'sections.header.cart' | t }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" data-mobile-menu id="MobileMenu">
+  <div class="mobile-menu__overlay" data-menu-overlay></div>
+  <div class="mobile-menu__panel" role="dialog" aria-label="{{ 'sections.header.menu' | t }}">
+    <div class="mobile-menu__head">
+      <span class="header__logo">Handessa</span>
+      <button type="button" class="mobile-menu__close" data-menu-close aria-label="{{ 'accessibility.close' | t }}">&times;</button>
+    </div>
+    <ul class="mobile-menu__list">
+      {% assign nav_menu = section.settings.menu %}
+      {% assign nav_links = linklists[nav_menu].links %}
+      {% if nav_links.size > 0 %}
+        {% for link in nav_links %}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      {% else %}
+        <li><a href="{{ routes.root_url }}">Home</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li>
+        <li><a href="/collections/wall-hangings">Wall hangings</a></li>
+        <li><a href="/collections/home-decor">Home decor</a></li>
+        <li><a href="/pages/about">Our story</a></li>
+        <li><a href="/pages/contact">Contact</a></li>
+      {% endif %}
+      {% if shop.customer_accounts_enabled %}
+        <li><a href="{{ routes.account_url }}">{% if customer %}{{ 'customer.account.log_out' | t }}{% else %}{{ 'customer.login.sign_in' | t }}{% endif %}</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "header", "content": "Navigation uses the menu picked below. If it is empty, built-in fallback links are shown." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search icon", "default": true }
+  ]
+}
+{% endschema %}

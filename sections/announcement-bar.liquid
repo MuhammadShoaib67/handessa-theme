@@ -1,0 +1,23 @@
+{% comment %} Announcement bar — dismiss button hides it; theme.js remembers in localStorage. {% endcomment %}
+{% if section.settings.show_bar %}
+  <div class="announcement-bar" data-announcement-bar>
+    <div class="announcement-bar__inner">
+      {% if section.settings.link != blank %}
+        <a href="{{ section.settings.link }}">{{ section.settings.text | escape }}</a>
+      {% else %}
+        {{ section.settings.text | escape }}
+      {% endif %}
+    </div>
+    <button type="button" class="announcement-bar__close" data-announcement-close aria-label="{{ 'accessibility.close' | t }}">&times;</button>
+  </div>
+{% endif %}
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "checkbox", "id": "show_bar", "label": "Show announcement bar", "default": true },
+    { "type": "text", "id": "text", "label": "Announcement text", "default": "Free shipping on orders over $75 — handmade with love, shipped worldwide" },
+    { "type": "url", "id": "link", "label": "Announcement link" }
+  ]
+}
+{% endschema %}

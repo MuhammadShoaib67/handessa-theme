@@ -1,0 +1,39 @@
+{% comment %}
+  Newsletter — Shopify customer form (tags the subscriber "newsletter").
+  theme.js validates the email client-side and shows the inline success
+  message when Shopify posts back with ?customer_posted=true.
+{% endcomment %}
+<section class="section">
+  <div class="page-width">
+    <div class="newsletter section" style="padding:56px 24px;">
+      <p class="eyebrow" style="color:#fff;">{{ section.settings.eyebrow }}</p>
+      <h2 class="section__title">{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.text }}</p>
+      {% form 'customer', class: 'newsletter__form', data-newsletter-form: true %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">Email address</label>
+        <input type="email" name="contact[email]" id="NewsletterEmail-{{ section.id }}" placeholder="{{ 'general.newsletter_form.email_placeholder' | t }}" required autocomplete="email">
+        <button type="submit" class="button button--primary">{{ 'general.newsletter_form.submit' | t }}</button>
+        {% if form.errors %}
+          <p class="newsletter__message form-error" data-newsletter-message>{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {% elsif form.posted_successfully? %}
+          <p class="newsletter__message form-success" data-newsletter-message>{{ 'general.newsletter_form.success' | t }}</p>
+        {% else %}
+          <p class="newsletter__message" data-newsletter-message hidden></p>
+        {% endif %}
+      {% endform %}
+      <p style="font-size:.85rem; margin-top:14px;">No spam, ever. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "10% off your first order" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join the Handessa family" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Get 10% off your first order, plus new drops, maker stories and crochet care tips." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

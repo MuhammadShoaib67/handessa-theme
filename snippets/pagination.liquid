@@ -1,0 +1,23 @@
+{% comment %} pagination — expects Shopify `paginate` object. Real prev/next + page links. {% endcomment %}
+{%- if paginate.pages > 1 -%}
+  {% assign current_page_str = paginate.current_page | append: '' %}
+  <nav class="pagination" role="navigation" aria-label="Pagination">
+    <ul class="pagination">
+      {%- if paginate.previous -%}
+        <li><a href="{{ paginate.previous.url }}" aria-label="Previous page">&larr; Prev</a></li>
+      {%- endif -%}
+      {%- for part in paginate.parts -%}
+        <li>
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}">{{ part.title }}</a>
+          {%- else -%}
+            <span class="{% if part.title == current_page_str %}is-current{% endif %}" {% if part.title == current_page_str %}aria-current="page"{% endif %}>{{ part.title }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- if paginate.next -%}
+        <li><a href="{{ paginate.next.url }}" aria-label="Next page">Next &rarr;</a></li>
+      {%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}

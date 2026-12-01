@@ -1,0 +1,115 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FFF9F3">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.pagination.page' | t: number: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  {% render 'meta-tags' %}
+
+  {{ content_for_header }}
+
+  <!-- Fonts: Playfair Display (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+
+  <script>
+    document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    window.theme = window.theme || {};
+    window.theme.moneyFormat = {{ shop.money_format | json }};
+    window.theme.routes = {
+      cart_add_url: {{ routes.cart_add_url | json }},
+      cart_change_url: {{ routes.cart_change_url | json }},
+      cart_update_url: {{ routes.cart_update_url | json }},
+      cart_url: {{ routes.cart_url | json }},
+      search_url: {{ routes.search_url | json }}
+    };
+  </script>
+
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+</head>
+
+<body class="template-{{ template.name | handle }} {% if template.suffix %}template-{{ template.suffix | handle }}{% endif %}">
+  <a class="skip-to-content" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
+
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+
+  <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  <!-- Free-shipping threshold from theme settings (read by theme.js) -->
+  <input type="hidden" data-free-shipping-threshold value="{{ settings.free_shipping_threshold | default: 75 }}">
+  <!-- Cart drawer (rendered once, used on every page) -->
+  <div class="cart-drawer-overlay" id="CartDrawerOverlay" data-cart-overlay hidden></div>
+  <aside class="cart-drawer" id="CartDrawer" data-cart-drawer aria-label="{{ 'sections.cart.title' | t }}" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">{{ 'sections.cart.title' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</h2>
+      <button type="button" class="cart-drawer__close" data-cart-close aria-label="{{ 'accessibility.close' | t }}">&times;</button>
+    </div>
+    <div class="cart-drawer__shipping" data-free-shipping>
+      <p class="cart-drawer__shipping-text" data-shipping-text></p>
+      <div class="cart-drawer__shipping-bar"><span class="cart-drawer__shipping-fill" data-shipping-fill></span></div>
+    </div>
+    <div class="cart-drawer__items" data-cart-items>
+      {% comment %} Filled by theme.js from /cart.js on open; server-rendered fallback below {% endcomment %}
+      {% if cart.item_count == 0 %}
+        <p class="cart-drawer__empty">{{ 'sections.cart.empty' | t }}</p>
+      {% endif %}
+    </div>
+    <div class="cart-drawer__footer" data-cart-footer {% if cart.item_count == 0 %}hidden{% endif %}>
+      <div class="cart-drawer__subtotal">
+        <span>{{ 'sections.cart.subtotal' | t }}</span>
+        <strong data-cart-subtotal>{{ cart.total_price | money }}</strong>
+      </div>
+      <p class="cart-drawer__note">{{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}</p>
+      <a href="{{ routes.cart_url }}" class="button button--secondary button--full">{{ 'sections.cart.view_cart' | t }}</a>
+      <a href="/checkout" class="button button--primary button--full">{{ 'sections.cart.checkout' | t }}</a>
+      <button type="button" class="button button--link" data-cart-close>{{ 'general.continue_shopping' | t }}</button>
+    </div>
+  </aside>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="SearchOverlay" data-search-overlay aria-hidden="true" hidden>
+    <div class="search-overlay__inner">
+      <button type="button" class="search-overlay__close" data-search-close aria-label="{{ 'accessibility.close' | t }}">&times;</button>
+      <p class="search-overlay__eyebrow">Handessa</p>
+      <h2 class="search-overlay__title">{{ 'general.search.search' | t }}</h2>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-overlay__form">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.search' | t }}" data-search-input>
+        <input type="hidden" name="type" value="product">
+        <button type="submit" class="button button--primary">{{ 'general.search.search' | t }}</button>
+      </form>
+      <p class="search-overlay__hint">{{ 'general.search.popular' | t }}:
+        <a href="{{ routes.search_url }}?q=crochet&type=product">Crochet</a> &middot;
+        <a href="{{ routes.search_url }}?q=wall+hanging&type=product">Wall hanging</a> &middot;
+        <a href="{{ routes.search_url }}?q=home+decor&type=product">Home decor</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button type="button" class="back-to-top" data-back-to-top aria-label="{{ 'general.back_to_top' | t }}" hidden>&uarr;</button>
+
+  <!-- Live region for cart / form announcements -->
+  <div class="visually-hidden" aria-live="polite" data-live-region></div>
+</body>
+</html>

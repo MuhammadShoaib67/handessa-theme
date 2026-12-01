@@ -1,0 +1,64 @@
+{% comment %}
+  Collection page — sort dropdown REALLY sorts (?sort_by=), tag filter pills
+  REALLY filter (link to /collections/<handle>/<tag>), pagination works,
+  product count updates (paginate + collection.all_tags).
+{% endcomment %}
+{% paginate collection.products by section.settings.products_per_page %}
+<section class="section" style="padding-top:0;">
+  <div class="page-width">
+    <div class="collection-hero">
+      <p class="eyebrow">Collection</p>
+      <h1 class="section__title">{{ collection.title }}</h1>
+      {% if collection.description != blank %}<p class="section__subtitle">{{ collection.description }}</p>{% endif %}
+      {% if collection.featured_image %}
+        {{ collection.featured_image | image_url: width: 1800 | image_tag: alt: collection.title, loading: 'lazy', widths: '900, 1400, 1800' }}
+      {% endif %}
+    </div>
+
+    <div class="collection-toolbar">
+      <span class="collection-toolbar__count">{{ 'sections.collection.products_count' | t: count: paginate.items }}</span>
+      <form class="collection-toolbar__sort" method="get" action="{{ collection.url }}">
+        <label for="SortBy">{{ 'sections.collection.sort_by' | t }}</label>
+        <select name="sort_by" id="SortBy" onchange="this.form.submit()">
+          {% for option in collection.sort_options %}
+            <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>{{ option.name }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+
+    {% if collection.all_tags.size > 0 %}
+      <ul class="tag-filters" aria-label="{{ 'sections.collection.filter_by_tag' | t }}">
+        <li><a href="{{ collection.url }}" class="{% unless current_tags %}is-active{% endunless %}">All</a></li>
+        {% for tag in collection.all_tags %}
+          {% assign tag_url = collection.url | append: '/' | append: tag | handleize %}
+          <li><a href="{{ tag_url }}" class="{% if current_tags contains tag %}is-active{% endif %}">{{ tag }}</a></li>
+        {% endfor %}
+        {% if current_tags %}
+          <li><a href="{{ collection.url }}">{{ 'sections.collection.clear_filters' | t }} &times;</a></li>
+        {% endif %}
+      </ul>
+    {% endif %}
+
+    {% if collection.products.size > 0 %}
+      <ul class="product-grid">
+        {% for product in collection.products %}
+          <li>{% render 'product-card', product: product %}</li>
+        {% endfor %}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {% else %}
+      <p style="text-align:center;">{{ 'sections.collection.no_products' | t }}</p>
+      <div style="text-align:center; margin-top:16px;"><a href="{{ routes.all_products_collection_url }}" class="button button--secondary">Shop all products</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endpaginate %}
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 24, "step": 4, "default": 12 }
+  ]
+}
+{% endschema %}

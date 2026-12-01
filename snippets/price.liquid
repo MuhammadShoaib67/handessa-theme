@@ -1,0 +1,10 @@
+{% comment %} price — expects `product`. Shows sale price + compare-at price when on sale. {% endcomment %}
+{%- if product.compare_at_price > product.price -%}
+  <span class="price--sale">{{ product.price | money }}</span>
+  <span class="price--compare">{{ product.compare_at_price | money }}</span>
+{%- else -%}
+  <span>{{ product.price | money }}</span>
+{%- endif -%}
+{%- if product.price_varies -%}
+  <span class="price__from">from</span>
+{%- endif -%}

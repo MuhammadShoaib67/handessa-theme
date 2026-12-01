@@ -1,0 +1,77 @@
+{% comment %}
+  Testimonials — working slider: prev/next arrows + dots, auto-advance 6s,
+  pauses on hover (theme.js). Avatar slot: 96x96.
+{% endcomment %}
+<section class="section">
+  <div class="page-width">
+    <div class="testimonials section" style="padding:48px 24px;">
+      <div class="section__header">
+        <p class="eyebrow">Kind words</p>
+        <h2 class="section__title">{{ section.settings.heading }}</h2>
+      </div>
+      <div class="testimonial-slider" data-testimonial-slider>
+        {% if section.blocks.size > 0 %}
+          {% for block in section.blocks %}
+            <div class="testimonial-slide {% if forloop.first %}is-active{% endif %}" data-testimonial-slide {{ block.shopify_attributes }}>
+              <div class="testimonial-slide__stars" aria-label="5 out of 5 stars">&starf;&starf;&starf;&starf;&starf;</div>
+              <blockquote>&ldquo;{{ block.settings.quote }}&rdquo;</blockquote>
+              <div class="testimonial-slide__author">
+                {% if block.settings.avatar != blank %}
+                  {{ block.settings.avatar | image_url: width: 96 | image_tag: alt: block.settings.author, loading: 'lazy' }}
+                {% else %}
+                  <img src="https://placehold.co/96x96/F4C7C3/2B2B2B?text={{ block.settings.author | slice: 0 | url_encode }}" alt="{{ block.settings.author | escape }}" loading="lazy" width="96" height="96">
+                {% endif %}
+                <span style="text-align:left;"><strong>{{ block.settings.author }}</strong><span>{{ block.settings.detail }}</span></span>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="testimonial-slide is-active" data-testimonial-slide>
+            <div class="testimonial-slide__stars">&starf;&starf;&starf;&starf;&starf;</div>
+            <blockquote>&ldquo;The wall hanging is even more beautiful in person. You can feel the care in every loop.&rdquo;</blockquote>
+            <div class="testimonial-slide__author"><span><strong>Happy customer</strong><span>Verified buyer</span></span></div>
+          </div>
+        {% endif %}
+        <div class="testimonial-nav">
+          <button type="button" class="testimonial-arrow" data-testimonial-prev aria-label="Previous testimonial">&larr;</button>
+          <div class="testimonial-dots">
+            {% for block in section.blocks %}
+              <button type="button" class="testimonial-dot {% if forloop.first %}is-active{% endif %}" data-testimonial-dot aria-label="Go to testimonial {{ forloop.index }}"></button>
+            {% endfor %}
+          </div>
+          <button type="button" class="testimonial-arrow" data-testimonial-next aria-label="Next testimonial">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved by our customers" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The wall hanging is even more beautiful in person. You can feel the care in every loop." },
+        { "type": "text", "id": "author", "label": "Author", "default": "Amina R." },
+        { "type": "text", "id": "detail", "label": "Author detail", "default": "Verified buyer — Wall hanging" },
+        { "type": "image_picker", "id": "avatar", "label": "Avatar", "info": "Recommended: 96 x 96 px." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

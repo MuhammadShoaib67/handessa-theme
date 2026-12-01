@@ -1,0 +1,35 @@
+{% comment %} Customer account — order history + logout, real routes. {% endcomment %}
+<section class="section">
+  <div class="page-width">
+    <div style="text-align:center; margin-bottom:32px;">
+      <h1 class="section__title">{{ 'customer.account.title' | t }}</h1>
+      <p>Welcome back, {{ customer.first_name | default: customer.email }}.</p>
+      <a href="{{ routes.account_logout_url }}">{{ 'customer.account.log_out' | t }}</a>
+    </div>
+    <h2>{{ 'customer.account.order_history' | t }}</h2>
+    {% if customer.orders.size > 0 %}
+      <table class="cart-table">
+        <thead><tr><th>Order</th><th>Date</th><th>Total</th><th></th></tr></thead>
+        <tbody>
+          {% for order in customer.orders %}
+            <tr>
+              <td>{{ order.name }}</td>
+              <td>{{ order.created_at | date: '%B %d, %Y' }}</td>
+              <td>{{ order.total_price | money }}</td>
+              <td><a href="{{ order.customer_url }}">View order</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>{{ 'customer.account.no_orders' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="button button--primary">Start shopping</a>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Account",
+  "settings": []
+}
+{% endschema %}
